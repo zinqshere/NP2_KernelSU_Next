@@ -4,13 +4,13 @@ Custom Android kernel build workflow for the **Nothing Phone (2) (Pong)**.
 
 This repository builds flashable AnyKernel3 packages from supported Nothing Phone (2) kernel sources. The build is driven by GitHub Actions and supports multiple kernel variants, KernelSU-Next, optional SUSFS integration, and additional configurable patches.
 
-[![Build NP2 Kernel](https://github.com/zinqshere/NP2_Kernel/actions/workflows/build.yml/badge.svg)](https://github.com/zinqshere/NP2_Kernel/actions/workflows/build.yml)
-[![Test All Builds](https://github.com/zinqshere/NP2_Kernel/actions/workflows/build-all.yml/badge.svg)](https://github.com/zinqshere/NP2_Kernel/actions/workflows/build-all.yml)
+[![Build NP2 Kernel](https://github.com/zinqshere/NP2_KernelSU_Next/actions/workflows/build.yml/badge.svg)](https://github.com/zinqshere/NP2_KernelSU_Next/actions/workflows/build.yml)
+[![Test All Builds](https://github.com/zinqshere/NP2_KernelSU_Next/actions/workflows/build-all.yml/badge.svg)](https://github.com/zinqshere/NP2_KernelSU_Next/actions/workflows/build-all.yml)
 
 ## Downloads
 
-- **[Latest releases](https://github.com/zinqshere/NP2_Kernel/releases)** — published release builds, when available.
-- **[GitHub Actions](https://github.com/zinqshere/NP2_Kernel/actions)** — manually triggered builds and downloadable workflow artifacts.
+- **[Latest releases](https://github.com/zinqshere/NP2_KernelSU_Next/releases)** — published release builds, when available.
+- **[GitHub Actions](https://github.com/zinqshere/NP2_KernelSU_Next/actions)** — manually triggered builds and downloadable workflow artifacts.
 
 Build artifacts are retained by GitHub Actions for **30 days**. A successful workflow run does not automatically mean that a GitHub Release has been published.
 
@@ -33,7 +33,7 @@ The variants use different source trees and configuration inputs. Choose the pac
 - **[Droidspaces](https://github.com/Droid-OSS/Droidspaces)** — optional compatibility-related kernel configuration and local patches. Enabled for the LineageOS and NothingOSS matrix builds; disabled for arter97.
 - **[Baseband Guard (BBG)](https://github.com/vc-teahouse/Baseband-guard)** — optional integration, disabled in the all-build matrix. The workflow warns that enabling BBG may cause bootloops with ReSukiSU/SUSFS; use only when you understand and have tested the compatibility implications.
 - **Local patch sets** — repository-managed patches under `patches/` are selected through workflow inputs. The current matrix uses `patches/droidspaces` for LineageOS/NothingOSS and `patches/arter97` for arter97.
-- **Consistent kernel version metadata** — builds use the `-zinq` local version suffix and validate the generated kernel release/UTS version against the built image before packaging.
+- **Kernel version validation** — builds preserve the selected upstream kernel release and validate the generated kernel release/UTS version against the built image before packaging.
 - **AnyKernel3 packaging** — outputs a flashable ZIP for the Nothing Phone (2), using the [AnyKernel3](https://github.com/osm0sis/AnyKernel3) installer framework.
 
 ### KPM status
@@ -44,7 +44,7 @@ The variants use different source trees and configuration inputs. Choose the pac
 
 ### Build one kernel
 
-1. Open [Build NP2 Kernel](https://github.com/zinqshere/NP2_Kernel/actions/workflows/build.yml).
+1. Open [Build NP2 Kernel](https://github.com/zinqshere/NP2_KernelSU_Next/actions/workflows/build.yml).
 2. Select **Run workflow**.
 3. Set the source repository, branch, defconfig, and kernel type as required. The defaults target LineageOS 23.2.
 4. Choose whether to enable SUSFS, Droidspaces, or BBG. Review the BBG compatibility warning before enabling it.
@@ -53,16 +53,16 @@ The variants use different source trees and configuration inputs. Choose the pac
 
 ### Build all supported variants
 
-Open [Test All Builds](https://github.com/zinqshere/NP2_Kernel/actions/workflows/build-all.yml) and select **Run workflow**. It runs the LineageOS, NothingOSS, and arter97 matrix entries independently.
+Open [Test All Builds](https://github.com/zinqshere/NP2_KernelSU_Next/actions/workflows/build-all.yml) and select **Run workflow**. It runs the LineageOS, NothingOSS, and arter97 matrix entries independently.
 
 ### Build locally
 
-The main build logic is in [Scripts/build_kernel.sh](Scripts/build_kernel.sh), and AnyKernel3 packaging is handled by [Scripts/package_anykernel.sh](Scripts/package_anykernel.sh). The GitHub Actions workflow defines the required toolchain, source checkout, environment variables, patches, and packaging sequence; use [`.github/workflows/build.yml`](.github/workflows/build.yml) as the authoritative build reference.
+The main build logic is in [Scripts/build_kernel.sh](Scripts/build_kernel.sh), and AnyKernel3 packaging is handled by [Scripts/package_anykernel.sh](Scripts/package_anykernel.sh). The GitHub Actions workflow defines the required toolchain, source checkout, environment variables, patches, and packaging sequence. CCache is persisted between compatible workflow runs to reduce repeat compilation time; use [`.github/workflows/build.yml`](.github/workflows/build.yml) as the authoritative build reference.
 
 ## Installation
 
 1. Confirm that the ZIP is intended for your Nothing Phone (2) and matches your installed ROM/kernel base.
-2. Download the package from [Releases](https://github.com/zinqshere/NP2_Kernel/releases) or from the successful build's Actions artifacts.
+2. Download the package from [Releases](https://github.com/zinqshere/NP2_KernelSU_Next/releases) or from the successful build's Actions artifacts.
 3. Keep a copy of your current boot image and a working recovery/restore method before flashing.
 4. Flash the ZIP using a compatible custom recovery or the installation method recommended for your setup.
 5. Reboot and verify that the device boots and that the expected kernel variant/version is running.
@@ -90,11 +90,11 @@ README.md
 
 ## Project links
 
-- **Repository:** https://github.com/zinqshere/NP2_Kernel
-- **Releases:** https://github.com/zinqshere/NP2_Kernel/releases
-- **Build one kernel:** https://github.com/zinqshere/NP2_Kernel/actions/workflows/build.yml
-- **Build all variants:** https://github.com/zinqshere/NP2_Kernel/actions/workflows/build-all.yml
-- **Issues / bug reports:** https://github.com/zinqshere/NP2_Kernel/issues
+- **Repository:** https://github.com/zinqshere/NP2_KernelSU_Next
+- **Releases:** https://github.com/zinqshere/NP2_KernelSU_Next/releases
+- **Build one kernel:** https://github.com/zinqshere/NP2_KernelSU_Next/actions/workflows/build.yml
+- **Build all variants:** https://github.com/zinqshere/NP2_KernelSU_Next/actions/workflows/build-all.yml
+- **Issues / bug reports:** https://github.com/zinqshere/NP2_KernelSU_Next/issues
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Credits and upstream projects
