@@ -55,10 +55,6 @@ if [ -n "${DEFCONFIG_FRAGS:-}" ]; then
   done
 fi
 
-# Remove all generated output before configuring. This prevents stale
-# utsrelease.h/utsversion.h and other generated metadata from being reused.
-make ${MAKE_ARGS} mrproper
-
 make ${MAKE_ARGS} "${defconfig_targets[0]}"
 
 merge_frags=()
