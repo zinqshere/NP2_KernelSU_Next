@@ -1,8 +1,7 @@
 name: Build NP2 Kernel
 
 permissions:
-  contents: write
-  actions: write
+  contents: read
 
 on:
   workflow_dispatch:
@@ -46,17 +45,12 @@ on:
         description: 'Enable BBG support (Warning: May bootloop with ReSukiSU/SUSFS)'
         required: false
         type: boolean
-        default: true
+        default: false
       droidspaces_support:
         description: 'Enable Droidspaces support'
         required: false
         type: boolean
         default: true
-      susfs_force:
-        description: 'Force SUSFS patch apply (ignore failures)'
-        required: false
-        type: boolean
-        default: false
       kernel_type:
         description: 'Kernel type identifier (arter97, NothingOSS, LineageOS)'
         required: false
@@ -102,10 +96,6 @@ on:
         required: false
         type: boolean
         default: true
-      susfs_force:
-        required: false
-        type: boolean
-        default: false
       kernel_type:
         required: false
         type: string
@@ -120,7 +110,7 @@ jobs:
       DEFCONFIG: ${{ inputs.kernel_defconfig }}
       DEFCONFIG_FRAGS: ${{ inputs.extra_configs }}
       CCACHE_DIR: /tmp/ccache_kernel
-      CCACHE_MAXSIZE: 15G
+      CCACHE_MAXSIZE: 5G
       CCACHE_COMPRESS: 1
       MAKE_ARGS: >-
         ARCH=arm64
@@ -136,7 +126,15 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Install dependencies & Setup CCache
+      - name: Restore CCache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ccache-${{ runner.os }}-${{ inputs.kernel_type }}-${{ hashFiles('Scripts/build_kernel.sh') }}
+          restore-keys: |
+            ccache-${{ runner.os }}-${{ inputs.kernel_type }}-
+
+      - name: Install build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
@@ -152,7 +150,7 @@ jobs:
           sudo ln -sf $(which ccache) /usr/local/bin/ccache-bin/g++
           echo "/usr/local/bin/ccache-bin" >> $GITHUB_PATH
 
-      - name: Setup CCache
+      - name: Configure CCache
         run: |
           mkdir -p "$CCACHE_DIR"
           ccache -M "$CCACHE_MAXSIZE"
@@ -323,6 +321,13 @@ jobs:
       - name: Package AnyKernel3
         run: |
           KERNEL_TYPE="${{ inputs.kernel_type || 'LineageOS' }}" Scripts/package_anykernel.sh
+
+      - name: Validate AnyKernel package
+        run: |
+          set -euo pipefail
+          package="kernel-${{ inputs.kernel_type || 'LineageOS' }}-NP2-KSUN.zip"
+          test -s "$package"
+          python3 -m zipfile -t "$package"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
