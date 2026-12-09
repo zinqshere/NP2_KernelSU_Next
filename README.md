@@ -30,8 +30,8 @@ The variants use different source trees and configuration inputs. Choose the pac
 
 - **[KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next)** — kernel-based root solution integrated by the build workflow. When SUSFS is enabled, the workflow fetches the [pershoot SUSFS-integrated KernelSU-Next fork](https://github.com/pershoot/KernelSU-Next) from its `dev-susfs` branch; with SUSFS disabled, it fetches upstream KernelSU-Next.
 - **[SUSFS](https://gitlab.com/simonpunk/susfs4ksu)** — optional kernel-side SUSFS support. Enabled by default in the build workflows. The workflow verifies the KernelSU-side SUSFS Kconfig option and applies the matching kernel patch set; it stops rather than packaging a partially patched SUSFS build.
-- **[Droidspaces](https://github.com/Droid-OSS/Droidspaces)** — optional compatibility-related kernel configuration and local patches. Enabled for the LineageOS and NothingOSS matrix builds; disabled for arter97.
-- **[Baseband Guard (BBG)](https://github.com/vc-teahouse/Baseband-guard)** — optional integration, disabled in the all-build matrix. The workflow warns that enabling BBG may cause bootloops with ReSukiSU/SUSFS; use only when you understand and have tested the compatibility implications.
+- **[Droidspaces](https://github.com/ravindu644/Droidspaces-OSS)** ([official website and documentation](https://www.droidspaces.org)) — optional compatibility-related kernel configuration and local patches. Enabled for the LineageOS and NothingOSS matrix builds; disabled for arter97.
+- **[Baseband Guard (BBG)](https://github.com/vc-teahouse/Baseband-guard)** — enabled by default for single-kernel builds; disabled in the all-build matrix. The workflow warns that BBG may cause bootloops with ReSukiSU/SUSFS. Disable it if your setup is unstable, and test carefully before flashing.
 - **Local patch sets** — repository-managed patches under `patches/` are selected through workflow inputs. The current matrix uses `patches/droidspaces` for LineageOS/NothingOSS and `patches/arter97` for arter97.
 - **Kernel version validation** — builds preserve the selected upstream kernel release and validate the generated kernel release/UTS version against the built image before packaging.
 - **AnyKernel3 packaging** — outputs a flashable ZIP for the Nothing Phone (2), using the [AnyKernel3](https://github.com/osm0sis/AnyKernel3) installer framework.
@@ -47,7 +47,7 @@ The variants use different source trees and configuration inputs. Choose the pac
 1. Open [Build NP2 Kernel](https://github.com/zinqshere/NP2_KernelSU_Next/actions/workflows/build.yml).
 2. Select **Run workflow**.
 3. Set the source repository, branch, defconfig, and kernel type as required. The defaults target LineageOS 23.2.
-4. Choose whether to enable SUSFS, Droidspaces, or BBG. Review the BBG compatibility warning before enabling it.
+4. Review the SUSFS, Droidspaces, and BBG options. BBG is enabled by default; disable it if you do not want its additional partition protections or if compatibility testing indicates a problem.
 5. Start the workflow and wait for the build job to complete.
 6. Download the generated `kernel-<variant>-NP2-KSUN.zip` from the run's **Artifacts** section.
 
@@ -104,7 +104,7 @@ README.md
 - [arter97](https://github.com/arter97) — alternate kernel source and related work.
 - [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) and [pershoot](https://github.com/pershoot/KernelSU-Next) — KernelSU-Next and the SUSFS-integrated fork used for SUSFS builds.
 - [SUSFS](https://gitlab.com/simonpunk/susfs4ksu) — SUSFS kernel patches.
-- [Droidspaces](https://github.com/Droid-OSS/Droidspaces) — project reference for Droidspaces-related support.
+- [Droidspaces](https://github.com/ravindu644/Droidspaces-OSS) — project reference for Droidspaces-related support.
 - [Baseband Guard](https://github.com/vc-teahouse/Baseband-guard) — optional BBG integration.
 - [osm0sis](https://github.com/osm0sis/AnyKernel3) — AnyKernel3 packaging framework.
 - [MiguVT](https://github.com/MiguVT/NP2_Kernel) — original NP2 Kernel project this repository was forked from.
